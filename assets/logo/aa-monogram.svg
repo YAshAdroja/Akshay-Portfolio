@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Akshay Adroja AA monogram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E2E2E"/><stop offset="1" stop-color="#1A1A1A"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C98F"/><stop offset="1" stop-color="#C6A66B"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#C6A66B" stroke-opacity=".35" stroke-width="1.5"/>
+  <g fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M10 47 L26 16 L42 47 M16.5 37.5 H35.5" stroke="url(#gold)"/>
+    <path d="M22 47 L38 16 L54 47 M28.5 37.5 H47.5" stroke="#F7F5F0"/>
+  </g>
+</svg>
