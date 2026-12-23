@@ -17,6 +17,7 @@
   const telHref = `tel:${C.phone.tel}`;
 
   /* ---------- Header ---------- */
+  const portfolioNav = S.nav.filter((n) => n.href !== "#profile");
   const header = `
     <header class="site-header"><div class="container site-header__inner">
       <a class="brand" href="#home" aria-label="${e(S.brand.name)} — home">
@@ -25,7 +26,11 @@
           <span class="brand__tag brand__tag--long">${e(S.brand.tagline)}</span><span class="brand__tag brand__tag--short">${e(S.brand.short)}</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Primary">
-        ${S.nav.map((n) => `<a href="${e(n.href)}">${e(n.label)}</a>`).join("")}
+        ${portfolioNav.map((n) => `<a href="${e(n.href)}">${e(n.label)}</a>`).join("")}
+        <div class="view-switch" role="group" aria-label="Page view">
+          <a class="view-switch__btn" href="#home" data-view-link="portfolio">Portfolio</a>
+          <a class="view-switch__btn" href="#profile" data-view-link="profile">${I.briefcase}<span>Profile</span></a>
+        </div>
         <a class="nav__cta btn btn--gold btn--sm" href="${e(waHref(K.whatsappMessage))}" target="_blank" rel="noopener noreferrer">${I.whatsapp}Let's Discuss</a>
       </nav>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
@@ -67,17 +72,23 @@
   /* ---------- Services ---------- */
   const sv = S.services;
   const services = `
-    <section class="section section--alt" id="services" aria-labelledby="services-title"><div class="container">
-      <div ${rv()}>${UI.sectionHeader({ ...sv, id: "services" })}</div>
-      <div class="svc-grid">${sv.list.map((s, i) => `
-        <article class="svc" ${rv(i % 3)}>
-          <button class="svc__media" type="button" data-sketch="${e(s.sketch)}" aria-haspopup="dialog" aria-label="${e(s.title)} — view sketches">
-            <img src="${e(skBase + s.image)}" alt="Sketches for ${e(s.title)}" width="1280" height="720" loading="lazy" decoding="async">
-          </button>
-          <div class="svc__row"><span class="svc__icon">${I[s.icon]}</span><h3 class="svc__name">${e(s.title)}</h3><span class="svc__go" aria-hidden="true">${I.arrow}</span></div>
-        </article>`).join("")}</div>
-
-    </div></section>`;
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="svc-bg" aria-hidden="true">
+        <div class="svc-bg__grid">${sv.list.slice(0, 6).map((s) => `
+          <div class="svc-bg__cell"><img src="${e(skBase + s.image)}" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>`).join("")}
+        </div>
+        <div class="svc-bg__scrim"></div>
+      </div>
+      <div class="container services-section__inner">
+        <div ${rv()}>${UI.sectionHeader({ ...sv, id: "services" })}</div>
+        <div class="svc-grid">${sv.list.map((s, i) => `
+          <article class="svc" ${rv(i % 3)}>
+            <span class="svc__icon" aria-hidden="true">${I[s.icon]}</span>
+            <h3 class="svc__name">${e(s.title)}</h3>
+            <span class="svc__go" aria-hidden="true">${I.arrow}</span>
+          </article>`).join("")}</div>
+      </div>
+    </section>`;
 
   /* ---------- About / Profile ---------- */
   const a = S.about, h3 = (t, p) => `<div class="subhead" ${rv()}><h3>${e(t)}</h3>${p ? `<p>${e(p)}</p>` : ""}</div>`;
@@ -106,6 +117,7 @@
           <div class="profile-cta">
             ${UI.button({ label: "Book a Consultation", href: "#contact", variant: "primary" })}
             ${UI.button({ label: "View Portfolio", href: "#services", icon: "arrow" })}
+            ${UI.button({ label: "Job Profile", href: "#profile", icon: "briefcase" })}
           </div>
         </div>
       </div>
@@ -213,6 +225,95 @@
         </a>`).join("")}</div>
     </div></section>`;
 
+  /* ---------- Job Market Profile (second screen: #profile) ---------- */
+  const JP = S.jobProfile;
+  const jobProfileView = `
+    <section class="job-hero" id="profile" aria-labelledby="job-profile-title">
+      <div class="container">
+        <div class="job-hero__top">
+          ${UI.button({ label: "Back to Portfolio", href: "#home", icon: "back", size: "sm" })}
+          <div class="job-hero__top-actions">
+            <span class="job-status"><span class="status__dot"></span>${e(JP.availability)}</span>
+            ${UI.button({ label: JP.resume.label, href: JP.resume.href, icon: "download", size: "sm", attrs: `download="${e(JP.resume.fileName)}"` })}
+          </div>
+        </div>
+        <div class="job-hero__grid">
+          <div class="job-hero__copy" ${rv(0)}>
+            <p class="hero__eyebrow"><span class="rule" aria-hidden="true"></span>${e(JP.eyebrow)}</p>
+            <h1 class="hero__title job-hero__title" id="job-profile-title">${emph(JP.headline)}</h1>
+            <p class="lead">${e(a.name)} — ${e(a.role)}</p>
+            <p class="profile-copy__p">${e(JP.summary)}</p>
+            <div class="job-facts">
+              ${JP.facts.map((f) => `<div class="job-fact"><span class="label">${e(f.label)}</span><strong>${e(f.value)}</strong></div>`).join("")}
+            </div>
+            <div class="profile-cta">
+              ${UI.button({ label: "Contact / Hire Akshay", href: "#contact", variant: "primary", icon: "mail" })}
+              ${UI.button({ label: "WhatsApp Directly", href: waHref("Hello Akshay, I reviewed your job profile and would like to discuss a role."), variant: "gold", icon: "whatsapp", external: true })}
+              ${UI.button({ label: "LinkedIn Profile", href: S.links.linkedin, icon: "linkedin", external: true })}
+            </div>
+          </div>
+          <div class="job-hero__card card" ${rv(1)}>
+            <div class="job-hero__portrait">
+              ${photo(h.portrait.name, h.portrait.alt, { cls: "portrait__img", big: h.portrait.big, sizes: "(max-width: 900px) 80vw, 360px", w: 800, h: 800 })}
+            </div>
+            <div class="job-hero__card-body">
+              <strong>${e(a.name)}</strong>
+              <span>${e(S.brand.short)}</span>
+              <div class="job-hero__direct">
+                <a href="${e(mailHref("Job Opportunity — " + a.name, ""))}">${I.mail}<span>${e(C.email)}</span></a>
+                <a href="${e(telHref)}">${I.phone}<span>${e(C.phone.label)}</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="roles-title"><div class="container">
+      <div ${rv()}>${UI.sectionHeader({ ...JP.targetRoles, id: "roles" })}</div>
+      <div class="pillars">${JP.targetRoles.items.map((item, i) => `
+        <article class="card card--hover pillar" ${rv(i)}><span class="icon-tile">${I[item.icon]}</span><h4>${e(item.title)}</h4><p>${e(item.text)}</p></article>`).join("")}</div>
+    </div></section>
+
+    <section class="section" aria-labelledby="skills-title"><div class="container">
+      <div ${rv()}>${UI.sectionHeader({ ...JP.skills, id: "skills" })}</div>
+      <div class="skills-grid">${JP.skills.groups.map((grp, i) => `
+        <article class="card skill-card" ${rv(i)}>
+          <div class="skill-card__head"><span class="label">${num(i)}</span><h3>${e(grp.title)}</h3></div>
+          <ul class="skill-card__chips">${grp.items.map((sk) => `<li class="chip">${e(sk)}</li>`).join("")}</ul>
+        </article>`).join("")}</div>
+    </div></section>
+
+    <section class="section section--alt" aria-labelledby="value-title"><div class="container">
+      <div ${rv()}>${UI.sectionHeader({ ...JP.value, id: "value" })}</div>
+      <div class="value-grid">${JP.value.items.map((v, i) => `
+        <article class="card card--hover value-card" ${rv(i)}>
+          <span class="label value-card__num">${num(i)}</span>
+          <h4>${e(v.title)}</h4>
+          <p>${e(v.text)}</p>
+        </article>`).join("")}</div>
+    </div></section>
+
+    <section class="section" aria-labelledby="job-links-title"><div class="container">
+      <div ${rv()}>${UI.sectionHeader({ index: "04", title: JP.linksTitle, intro: JP.linksIntro, id: "job-links" })}</div>
+      <div class="profiles">${P.items.map((it, i) => `
+        <a class="card card--hover profile-tile" href="${e(profHref[it.link])}"${isExt(it.link) ? ' target="_blank" rel="noopener noreferrer"' : ""} ${rv(i % 3)}>
+          <span class="icon-tile">${I[it.icon]}</span>
+          <span class="profile-tile__text"><strong>${e(it.name)}</strong><small>${e(it.text)}</small></span>
+          <span class="profile-tile__go">${I.external}</span>
+        </a>`).join("")}</div>
+      <div class="job-bottom-cta card" ${rv()}>
+        <div>
+          <h3>Want to see the full portfolio &amp; drawings?</h3>
+          <p>Switch back to the main portfolio screen or jump straight to the enquiry form.</p>
+        </div>
+        <div class="profile-cta">
+          ${UI.button({ label: "Explore Full Portfolio", href: "#home", variant: "primary", icon: "back" })}
+          ${UI.button({ label: "Go to Contact Form", href: "#contact", icon: "arrow" })}
+        </div>
+      </div>
+    </div></section>`;
+
   /* ---------- Footer ---------- */
   const footer = `
     <footer class="site-footer"><div class="container">
@@ -227,7 +328,13 @@
       <div class="site-footer__bottom"><span>${e(S.footer.note)}</span><span>Every drawing on this site is Akshay Adroja's own work.</span></div>
     </div></footer>`;
 
-  document.getElementById("app").innerHTML = header + "<main>" + '<div class="intro">' + hero + sketches + "</div>" + services + about + contact + profiles + "</main>" + footer;
+  document.getElementById("app").innerHTML =
+    header +
+    '<main id="main">' +
+      '<div id="view-portfolio">' + '<div class="intro">' + hero + sketches + "</div>" + services + about + contact + profiles + "</div>" +
+      '<div id="view-profile" hidden>' + jobProfileView + "</div>" +
+    "</main>" +
+    footer;
 
   /* ---------- Motion ---------- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -286,17 +393,63 @@
   nav.addEventListener("click", (ev) => { if (ev.target.closest("a")) setNav(false); });
   addEventListener("keydown", (ev) => { if (ev.key === "Escape") setNav(false); });
 
-  // Active nav link
-  const links = [...nav.querySelectorAll("a:not(.nav__cta)")];
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id));
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll("main section[id]").forEach((sec) => io.observe(sec));
+  // Active nav link & multi-screen routing (#profile vs portfolio sections)
+  const links = [...nav.querySelectorAll("a:not(.nav__cta):not(.view-switch__btn)")];
+  const portfolioView = document.getElementById("view-portfolio"), profileView = document.getElementById("view-profile");
+  const viewBtns = [...document.querySelectorAll("[data-view-link]")];
+  const footerLinks = [...document.querySelectorAll(".site-footer__nav a")];
+  const skipLink = document.querySelector(".skip-link");
+
+  const applyRoute = (fromHashChange = false) => {
+    const hash = location.hash || "#home";
+    const isProfile = hash === "#profile";
+    const switched = isProfile ? profileView.hidden : portfolioView.hidden;
+
+    portfolioView.hidden = isProfile;
+    profileView.hidden = !isProfile;
+    document.body.dataset.view = isProfile ? "profile" : "portfolio";
+    document.title = isProfile ? JP.metaTitle : S.meta.title;
+    if (skipLink) skipLink.setAttribute("href", isProfile ? "#profile" : "#home");
+
+    viewBtns.forEach((b) => {
+      const on = b.dataset.viewLink === (isProfile ? "profile" : "portfolio");
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-current", on ? "page" : "false");
+    });
+    footerLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === hash));
+
+    if (isProfile) {
+      links.forEach((l) => l.classList.remove("is-active"));
+      scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (hash === "#home") {
+      links.forEach((l) => l.classList.remove("is-active"));
+      if (fromHashChange || switched) scrollTo({ top: 0, behavior: reduce || switched ? "auto" : "smooth" });
+      return;
+    }
+
+    const target = portfolioView.querySelector(hash);
+    if (target) {
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: reduce || switched ? "auto" : "smooth" }));
+    }
+  };
+
+  addEventListener("hashchange", () => applyRoute(true));
+  applyRoute(false);
+
+  const io = new IntersectionObserver((entries) => {
+    if (portfolioView.hidden) return;
+    entries.forEach((en) => {
+      if (en.isIntersecting) links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  portfolioView.querySelectorAll("section[id]").forEach((sec) => io.observe(sec));
 
   /* ---------- Sketchbook lightbox ---------- */
   const openCat = (id, start = 0) => { const c = SK.categories.find((x) => x.id === id); if (c) UI.lightbox.open(skItems(id), start, c.title); };
   document.querySelector(".sketchbook").addEventListener("click", (ev) => { const t = ev.target.closest("[data-cat]"); if (t) openCat(t.dataset.cat, +(t.dataset.i || 0)); });
-  document.querySelectorAll("[data-sketch]").forEach((bt) => bt.addEventListener("click", () => openCat(bt.dataset.sketch)));
 
   /* ---------- Contact form ---------- */
   const form = document.getElementById("contact-form"), status = document.getElementById("form-status");

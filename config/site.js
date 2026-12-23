@@ -19,6 +19,7 @@ window.SITE = {
     { label: "Services", href: "#services" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
+    { label: "Profile", href: "#profile" },
   ],
 
   hero: {
@@ -154,6 +155,69 @@ window.SITE = {
     // Form delivery: "mailto" opens the visitor's mail app. To receive messages directly
     // (Formspree, Web3Forms…) set formEndpoint to its URL and it will POST JSON instead.
     formEndpoint: "",
+  },
+
+  // Second screen (#profile) — tailored for recruiters, studios & job opportunities.
+  jobProfile: {
+    metaTitle: "Akshay Adroja — Job Market Profile",
+    eyebrow: "Job Market Profile",
+    headline: "Architect, CAD Drafter & *Interior* Designer ready for your team.",
+    availability: "Open to Full-Time, Contract & International Remote Roles",
+    resume: {
+      label: "Download Resume",
+      href: "assets/cv/CV_AkshayAdroja.pdf",
+      fileName: "CV_AkshayAdroja.pdf",
+    },
+    summary: "Detail-driven architectural and interior design professional bridging concept sketching, precise CAD documentation, space planning, and material specification — prepared for both on-site studio teams and remote global workflows.",
+    facts: [
+      { label: "Target Roles", value: "Architect · CAD Drafter · Interior Designer" },
+      { label: "Work Mode", value: "On-Site & International Remote" },
+      { label: "Core Focus", value: "Residential, Commercial & Interiors" },
+      { label: "Availability", value: "Immediate / Flexible Notice" },
+    ],
+    targetRoles: {
+      index: "01",
+      title: "Roles & Engagement",
+      intro: "Positions and collaboration formats I am actively available for.",
+      items: [
+        { icon: "architecture", title: "Architectural Drafter / CAD Technician", text: "Accurate working drawings, plans, sections, elevations, and construction-ready documentation." },
+        { icon: "interior", title: "Interior Designer & Space Planner", text: "Functional room layouts, furniture and lighting plans, joinery details, and finish schedules." },
+        { icon: "viz3d", title: "3D Modeling & Presentation Support", text: "Clean concept models, visual boards, and client-ready presentation packages." },
+        { icon: "globe", title: "Remote International Design Support", text: "Reliable drafting and design backup for studios and contractors across time zones." },
+      ],
+    },
+    skills: {
+      index: "02",
+      title: "Skills & Tools",
+      intro: "Practical drafting, design, and visualization capabilities for studio production.",
+      groups: [
+        {
+          title: "Drafting & Architecture",
+          items: ["2D CAD Drafting", "Construction Drawings", "Floor Plans & Elevations", "Sections & Detailing", "Space Planning", "Site Measurement & Layout"],
+        },
+        {
+          title: "Interiors & Materials",
+          items: ["Interior Concepting", "Furniture & Lighting Layout", "Material & Finish Selection", "Kitchen & Wardrobe Detailing", "Mood & Sample Boards", "BOQ / Schedule Coordination"],
+        },
+        {
+          title: "Software & Presentation",
+          items: ["AutoCAD", "SketchUp", "3D Visualization & Rendering", "Architectural Sketching", "Adobe Photoshop", "Client Presentation Decks"],
+        },
+      ],
+    },
+    value: {
+      index: "03",
+      title: "What I Bring to a Team",
+      intro: "Built for studios, builders, and international design teams seeking dependable execution.",
+      items: [
+        { title: "Precision in Every Sheet", text: "Clean layer discipline, readable annotations, and buildable dimensions that reduce site confusion." },
+        { title: "Concept-to-Detail Continuity", text: "Able to translate freehand sketches and client briefs straight into coordinated drawings and material palettes." },
+        { title: "Versatile Project Scope", text: "Comfortable working across villas, apartments, offices, retail interiors, and renovation packages." },
+        { title: "Clear Communication", text: "Structured progress updates and direct coordination via WhatsApp, email, or call across time zones." },
+      ],
+    },
+    linksTitle: "Credentials & Work Samples",
+    linksIntro: "Review full architectural drawings, design boards, and verified profiles before connecting.",
   },
 
   footer: { note: "© " + new Date().getFullYear() + " Akshay Adroja. All rights reserved." },
